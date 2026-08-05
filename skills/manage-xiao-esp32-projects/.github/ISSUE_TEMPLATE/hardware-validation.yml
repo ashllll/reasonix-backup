@@ -1,0 +1,38 @@
+name: 模板硬件验证
+description: 记录生成工程在真实 XIAO 开发板上的可复现结果
+title: "hardware: "
+body:
+  - type: input
+    id: board
+    attributes:
+      label: 板卡与具体变体
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Skill、模板提交或固件 manifest
+      description: 未绑定来源的只读验收必须明确说明
+    validations:
+      required: true
+  - type: dropdown
+    id: flashed
+    attributes:
+      label: 是否烧录
+      options: ["否，只读验收", "是，已明确授权"]
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 环境、接线、命令与结果
+      description: 请删除串口路径、凭据和设备密钥
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全确认
+      options:
+        - label: 日志已经脱敏，不含凭据、私钥、令牌或个人路径
+          required: true

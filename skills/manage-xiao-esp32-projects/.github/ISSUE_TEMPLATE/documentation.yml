@@ -1,0 +1,30 @@
+name: Skill 或模板文档错误
+description: 报告版本、链接、板卡事实、命令或能力边界问题
+title: "docs: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      description: 文件路径、页面 URL 或标题
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题
+      description: 说明当前内容为什么错误、过期或不完整
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 官方依据
+      description: Seeed、Espressif、PlatformIO、Agent 或 MCP 官方来源
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全确认
+      options:
+        - label: 内容不含凭据、OAuth 数据、私钥或个人配置
+          required: true
